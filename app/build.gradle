@@ -20,8 +20,8 @@ android {
         applicationId "eu.zkkn.android.kaktus"
         minSdkVersion 21
         targetSdkVersion 36 // Android 16
-        versionCode 54
-        versionName '1.0.1-α03'
+        versionCode 55
+        versionName '1.0.1'
         resourceConfigurations += ['en', 'cs']
         vectorDrawables.useSupportLibrary = true
         testApplicationId "eu.zkkn.android.kaktus.test"
