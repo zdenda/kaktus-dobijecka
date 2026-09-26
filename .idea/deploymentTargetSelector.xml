@@ -4,11 +4,11 @@
     <selectionStates>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2025-08-24T17:31:23.199270600Z">
+        <DropdownSelection timestamp="2026-09-26T11:25:54.910444Z">
           <Target type="DEFAULT_BOOT">
-            <template>
-              <DeviceId pluginId="FirebaseDirectAccess" type="TEMPLATE" identifier="model_id=tegu/35" />
-            </template>
+            <handle>
+              <DeviceId pluginId="LocalEmulator" identifier="path=X:\AndroidAvd\API_24_-_Nexus_5X.avd" />
+            </handle>
           </Target>
         </DropdownSelection>
         <DialogSelection />

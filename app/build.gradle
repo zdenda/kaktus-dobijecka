@@ -4,8 +4,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 // Android app
 apply plugin: 'com.android.application'
-// Kotlin
-apply plugin: 'kotlin-android'
 
 apply plugin: 'com.google.gms.google-services'
 // Firebase Crashlytics
@@ -14,14 +12,15 @@ apply plugin: 'com.google.firebase.crashlytics'
 
 android {
     namespace 'eu.zkkn.android.kaktus'
-    compileSdkVersion = 36
-    buildToolsVersion = '36.1.0'
+    compileSdkVersion = 37
+    buildToolsVersion = '37.0.0'
     defaultConfig {
         applicationId "eu.zkkn.android.kaktus"
         minSdkVersion 21
+        //noinspection OldTargetApi - Test on Android 17
         targetSdkVersion 36 // Android 16
         versionCode 55
-        versionName '1.0.1'
+        versionName '1.0.2-α02'
         resourceConfigurations += ['en', 'cs']
         vectorDrawables.useSupportLibrary = true
         testApplicationId "eu.zkkn.android.kaktus.test"
@@ -71,18 +70,19 @@ dependencies {
 
     // Kotlin
     implementation "org.jetbrains.kotlin:kotlin-reflect:$kotlin_version"
-    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0"
 
     implementation fileTree(include: ['*.jar'], dir: 'libs')
 
     //noinspection GradleDependency v1.18.0 needs minSdkVersion 23
     implementation 'androidx.core:core-ktx:1.17.0'
+    //noinspection GradleDependency v1.8.0 needs minSdkVersion 23
     implementation 'androidx.appcompat:appcompat:1.7.1'
     implementation 'androidx.cardview:cardview:1.0.0'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     //noinspection GradleDependency v2.10.0 needs minSdkVersion 23
     implementation "androidx.lifecycle:lifecycle-common:2.9.4"
-    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
     //noinspection GradleDependency v2.11.0 needs minSdkVersion 23
     implementation "androidx.work:work-runtime:$work_version"
     //noinspection GradleDependency v2.11.0 needs minSdkVersion 23
@@ -91,7 +91,7 @@ dependencies {
     implementation "androidx.work:work-gcm:$work_version"
     //noinspection GradleDependency v18.8.0 needs minSdkVersion 23
     implementation 'com.google.android.gms:play-services-base:18.7.2'
-    implementation 'com.google.guava:guava:33.5.0-android'
+    implementation 'com.google.guava:guava:33.7.1-android'
 
     // Import the BoM for the Firebase platform
     //noinspection GradleDependency v34.0.0 needs minSdkVersion 23
