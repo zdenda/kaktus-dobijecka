@@ -17,10 +17,9 @@ android {
     defaultConfig {
         applicationId "eu.zkkn.android.kaktus"
         minSdkVersion 21
-        //noinspection OldTargetApi - Test on Android 17
-        targetSdkVersion 36 // Android 16
+        targetSdkVersion 37 // Android 17
         versionCode 55
-        versionName '1.0.2-α02'
+        versionName '1.1.0-α01'
         resourceConfigurations += ['en', 'cs']
         vectorDrawables.useSupportLibrary = true
         testApplicationId "eu.zkkn.android.kaktus.test"
