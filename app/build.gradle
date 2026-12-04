@@ -28,7 +28,6 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix '.debug'
-            multiDexEnabled true
             aaptOptions.cruncherEnabled = false
         }
         beta {
