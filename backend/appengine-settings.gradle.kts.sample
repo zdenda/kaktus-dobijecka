@@ -1,0 +1,6 @@
+// App Engine Settings Variables
+// Copy this file to appengine-settings.gradle.kts (git-ignored) and fill in the real values.
+
+extra["googleCloudProjectId"] = "YOUR_APP_ENGINE_PROJECT_ID"
+extra["adminEmail"] = "YOUR_EMAIL@example.com"
+extra["fcmServerKey"] = "YOUR_FCM_SERVER_KEY"

@@ -1,7 +1,9 @@
 /build
 backend.iml
 
-# appengine-settings.gradle contains private IDs and keys
+# appengine-settings.gradle.kts contains private IDs and keys.
+appengine-settings.gradle.kts
+# the old Groovy file name, which may still exist in other working copies.
 appengine-settings.gradle
 
 # local_db.bin can't be under /build directory because every new build would delete it
