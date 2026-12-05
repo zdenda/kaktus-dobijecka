@@ -39,14 +39,15 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
-import com.google.common.util.concurrent.FutureCallback;
-import com.google.common.util.concurrent.Futures;
+import com.google.common.util.concurrent.ListenableFuture;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings;
 
 import java.util.Arrays;
 import java.util.Date;
 import java.util.Objects;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
 
 import eu.zkkn.android.kaktus.fcm.MyFcmListenerService;
 import eu.zkkn.android.kaktus.fcm.FcmSubscriptionWorker;
@@ -281,37 +282,34 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void refreshAppHibernationView() {
-        Futures.addCallback(
-                PackageManagerCompat.getUnusedAppRestrictionsStatus(this),
-                new FutureCallback<Integer>() {
-                    @Override
-                    public void onSuccess(@UnusedAppRestrictionsStatus Integer result) {
-                        switch (result) {
-                            case UnusedAppRestrictionsConstants.ERROR:
-                            case UnusedAppRestrictionsConstants.FEATURE_NOT_AVAILABLE:
-                            case UnusedAppRestrictionsConstants.DISABLED:
-                            case UnusedAppRestrictionsConstants.API_30_BACKPORT:
-                            case UnusedAppRestrictionsConstants.API_30:
-                                // App hibernation is NOT active
-                                findViewById(R.id.cv_app_hibernation).setVisibility(View.GONE);
-                                break;
-                            case UnusedAppRestrictionsConstants.API_31:
-                                // App hibernation is active
-                                findViewById(R.id.cv_app_hibernation).setVisibility(View.VISIBLE);
-                                break;
-                            default:
-                                findViewById(R.id.cv_app_hibernation).setVisibility(View.GONE);
-                                Log.e(Config.TAG, "Unknown value for UnusedAppRestrictionsConstants: " + result);
-                                break;
-                        }
-                    }
-                    @Override
-                    public void onFailure(@NonNull Throwable t) {
-                        // Do nothing
-                    }
-                },
-                ContextCompat.getMainExecutor(this)
-        );
+        ListenableFuture<Integer> future = PackageManagerCompat.getUnusedAppRestrictionsStatus(this);
+        future.addListener(() -> {
+            @UnusedAppRestrictionsStatus int result;
+            try {
+                result = future.get();
+            } catch (ExecutionException | InterruptedException | CancellationException e) {
+                // Do nothing
+                return;
+            }
+            switch (result) {
+                case UnusedAppRestrictionsConstants.ERROR:
+                case UnusedAppRestrictionsConstants.FEATURE_NOT_AVAILABLE:
+                case UnusedAppRestrictionsConstants.DISABLED:
+                case UnusedAppRestrictionsConstants.API_30_BACKPORT:
+                case UnusedAppRestrictionsConstants.API_30:
+                    // App hibernation is NOT active
+                    findViewById(R.id.cv_app_hibernation).setVisibility(View.GONE);
+                    break;
+                case UnusedAppRestrictionsConstants.API_31:
+                    // App hibernation is active
+                    findViewById(R.id.cv_app_hibernation).setVisibility(View.VISIBLE);
+                    break;
+                default:
+                    findViewById(R.id.cv_app_hibernation).setVisibility(View.GONE);
+                    Log.e(Config.TAG, "Unknown value for UnusedAppRestrictionsConstants: " + result);
+                    break;
+            }
+        }, ContextCompat.getMainExecutor(this));
     }
 
     private void registerFcmRegistrationReceiver() {

@@ -4,7 +4,7 @@
 
 [versions]
 # ── Shared (app + backend) ───────────────────────────────────────
-kotlin = "2.4.20"
+kotlin = "2.5.0"
 
 # ── App ──────────────────────────────────────────────────────────
 agp = "9.5.3"
@@ -19,13 +19,12 @@ crashlyticsPlugin = "3.0.8"
 espresso = "3.7.0"
 #noinspection GradleDependency - v34.0.0 needs minSdkVersion 23
 firebaseBom = "33.16.0"
-googleServices = "4.5.0"
-guava = "33.7.1-android"
+googleServices = "4.6.0"
 junit4 = "4.13.2"
 kotlinxCoroutines = "1.11.0"
-legacySupport = "1.0.0"
 #noinspection GradleDependency - v2.10.0 needs minSdkVersion 23
 lifecycle = "2.9.4"
+localbroadcastmanager = "1.1.0"
 #noinspection GradleDependency - v18.8.0 needs minSdkVersion 23
 playServicesBase = "18.7.2"
 #noinspection GradleDependency - v2.11.0 needs minSdkVersion 23
@@ -59,19 +58,17 @@ firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 firebase-config = { module = "com.google.firebase:firebase-config" }
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
+firebase-installations = { module = "com.google.firebase:firebase-installations" }
 firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
-guava = { module = "com.google.guava:guava", version.ref = "guava" }
 junit4 = { module = "junit:junit", version.ref = "junit4" }
-kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
 kotlinx-coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "kotlinxCoroutines" }
-legacy-support-v4 = { module = "androidx.legacy:legacy-support-v4", version.ref = "legacySupport" }
-lifecycle-common = { module = "androidx.lifecycle:lifecycle-common", version.ref = "lifecycle" }
+lifecycle-runtime = { module = "androidx.lifecycle:lifecycle-runtime", version.ref = "lifecycle" }
+localbroadcastmanager = { module = "androidx.localbroadcastmanager:localbroadcastmanager", version.ref = "localbroadcastmanager" }
 play-services-base = { module = "com.google.android.gms:play-services-base", version.ref = "playServicesBase" }
 test-rules = { module = "androidx.test:rules", version.ref = "androidxTest" }
 test-runner = { module = "androidx.test:runner", version.ref = "androidxTest" }
 work-gcm = { module = "androidx.work:work-gcm", version.ref = "work" }
 work-runtime = { module = "androidx.work:work-runtime", version.ref = "work" }
-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
 
 # ── Backend ──────────────────────────────────────────────────────
 appengine-api = { module = "com.google.appengine:appengine-api-1.0-sdk", version.ref = "appengine" }

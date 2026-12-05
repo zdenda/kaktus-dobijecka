@@ -67,28 +67,25 @@ kotlin {
 dependencies {
 
     // Kotlin
-    implementation libs.kotlin.reflect
     implementation libs.kotlinx.coroutines.play.services
-
-    implementation fileTree(include: ['*.jar'], dir: 'libs')
 
     implementation libs.core.ktx
     implementation libs.appcompat
     implementation libs.cardview
-    implementation libs.legacy.support.v4
-    implementation libs.lifecycle.common
+    implementation libs.lifecycle.runtime
+    implementation libs.localbroadcastmanager
     implementation libs.constraintlayout
     implementation libs.work.runtime
-    implementation libs.work.runtime.ktx
+    // Scheduler for API 21-22, where WorkManager does not use JobScheduler (it starts at API 23)
     implementation libs.work.gcm
     implementation libs.play.services.base
-    implementation libs.guava
 
     // Import the BoM for the Firebase platform
     implementation platform(libs.firebase.bom)
     implementation libs.firebase.analytics
     implementation libs.firebase.config
     implementation libs.firebase.crashlytics
+    implementation libs.firebase.installations
     implementation libs.firebase.messaging
 
     testImplementation libs.junit4
