@@ -13,12 +13,12 @@ plugins {
 /*
 // Show warnings for deprecation during after build
 subprojects {
-    tasks.withType(JavaCompile).configureEach {
+    tasks.withType<JavaCompile>().configureEach {
         options.compilerArgs.add("-Xlint:deprecation")
     }
 }
 */
 
-tasks.register('clean', Delete) {
-    delete rootProject.layout.buildDirectory
+tasks.register<Delete>("clean") {
+    delete(rootProject.layout.buildDirectory)
 }

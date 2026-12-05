@@ -11,13 +11,15 @@ pluginManagement {
     // no plugin marker artifact is published for it.
     resolutionStrategy {
         eachPlugin {
-            if (requested.id.id.startsWith('com.google.cloud.tools.appengine')) {
+            if (requested.id.id.startsWith("com.google.cloud.tools.appengine")) {
                 useModule("com.google.cloud.tools:appengine-gradle-plugin:${requested.version}")
             }
         }
     }
 }
 
+// dependencyResolutionManagement and RepositoriesMode are still @Incubating
+@Suppress("UnstableApiUsage")
 dependencyResolutionManagement {
     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
     repositories {
@@ -26,6 +28,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = 'KaktusDobijecka'
+rootProject.name = "KaktusDobijecka"
 
-include ':app', ':backend'
+include(":app", ":backend")
