@@ -6,7 +6,10 @@ plugins {
 
 apply from: 'appengine-settings.gradle'
 
-//TODO: compileJava {options.encoding = "UTF-8"}
+// The sources are UTF-8 (CheckServlet has Czech literals); don't depend on the platform default
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
 
 // give test dependencies access to compileOnly dependencies to emulate providedCompile
 configurations {
@@ -43,6 +46,7 @@ Run command: gcloud auth list
 and then: gcloud config set account `ACCOUNT`
 */
 appengine {
+    // To use pinned Cloud SDK version: tools { cloudSdkVersion = 'x.y.z' }
     run {
         host = '0.0.0.0'
         automaticRestart = true
@@ -71,10 +75,6 @@ java {
 
 kotlin {
     jvmToolchain(17)
-}
-
-compileTestJava {
-    options.encoding = "UTF-8"
 }
 
 test {
