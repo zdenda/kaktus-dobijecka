@@ -1,0 +1,102 @@
+# Version catalog for KaktusDobijecka.
+# Sections: Shared (used by :app and :backend) / App / Backend; alphabetical within a section.
+# A "#noinspection" line marks a version that is pinned on purpose — keep the reason with it.
+
+[versions]
+# ── Shared (app + backend) ───────────────────────────────────────
+kotlin = "2.4.20"
+
+# ── App ──────────────────────────────────────────────────────────
+agp = "9.5.3"
+androidxTest = "1.7.0"
+#noinspection GradleDependency - v1.8.0 needs minSdkVersion 23
+appcompat = "1.7.1"
+cardview = "1.0.0"
+constraintlayout = "2.2.2"
+#noinspection GradleDependency - v1.18.0 needs minSdkVersion 23
+coreKtx = "1.17.0"
+crashlyticsPlugin = "3.0.8"
+espresso = "3.7.0"
+#noinspection GradleDependency - v34.0.0 needs minSdkVersion 23
+firebaseBom = "33.16.0"
+googleServices = "4.5.0"
+guava = "33.7.1-android"
+junit4 = "4.13.2"
+kotlinxCoroutines = "1.11.0"
+legacySupport = "1.0.0"
+#noinspection GradleDependency - v2.10.0 needs minSdkVersion 23
+lifecycle = "2.9.4"
+#noinspection GradleDependency - v18.8.0 needs minSdkVersion 23
+playServicesBase = "18.7.2"
+#noinspection GradleDependency - v2.11.0 needs minSdkVersion 23
+work = "2.10.5"
+
+# ── Backend ──────────────────────────────────────────────────────
+appengine = "5.1.0"
+appenginePlugin = "2.8.7"
+firebaseAdmin = "9.9.0"
+javaxActivation = "1.1.1"
+jsonSimple = "1.1.1"
+jsoup = "1.23.2"
+#noinspection NewerVersionAvailable - v5.12.0 breaks tests
+junitJupiter = "5.11.4"
+#noinspection NewerVersionAvailable - v6.0 breaks the local dev environment
+objectify = "5.1.25"
+servletApi = "4.0.1"
+
+
+[libraries]
+# ── Shared (app + backend) ───────────────────────────────────────
+# (none — the modules share only the Kotlin version and plugin)
+
+# ── App ──────────────────────────────────────────────────────────
+appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
+cardview = { module = "androidx.cardview:cardview", version.ref = "cardview" }
+constraintlayout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "constraintlayout" }
+core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
+espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "espresso" }
+firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-config = { module = "com.google.firebase:firebase-config" }
+firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
+firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
+guava = { module = "com.google.guava:guava", version.ref = "guava" }
+junit4 = { module = "junit:junit", version.ref = "junit4" }
+kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
+kotlinx-coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "kotlinxCoroutines" }
+legacy-support-v4 = { module = "androidx.legacy:legacy-support-v4", version.ref = "legacySupport" }
+lifecycle-common = { module = "androidx.lifecycle:lifecycle-common", version.ref = "lifecycle" }
+play-services-base = { module = "com.google.android.gms:play-services-base", version.ref = "playServicesBase" }
+test-rules = { module = "androidx.test:rules", version.ref = "androidxTest" }
+test-runner = { module = "androidx.test:runner", version.ref = "androidxTest" }
+work-gcm = { module = "androidx.work:work-gcm", version.ref = "work" }
+work-runtime = { module = "androidx.work:work-runtime", version.ref = "work" }
+work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
+
+# ── Backend ──────────────────────────────────────────────────────
+appengine-api = { module = "com.google.appengine:appengine-api-1.0-sdk", version.ref = "appengine" }
+appengine-resources = { module = "com.google.appengine:appengine-resources", version.ref = "appengine" }
+firebase-admin = { module = "com.google.firebase:firebase-admin", version.ref = "firebaseAdmin" }
+javax-activation = { module = "javax.activation:activation", version.ref = "javaxActivation" }
+json-simple = { module = "com.googlecode.json-simple:json-simple", version.ref = "jsonSimple" }
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junitJupiter" }
+# No version: aligned by the JUnit BOM that junit-jupiter brings in
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+objectify = { module = "com.googlecode.objectify:objectify", version.ref = "objectify" }
+servlet-api = { module = "javax.servlet:javax.servlet-api", version.ref = "servletApi" }
+
+
+[plugins]
+# ── Shared (app + backend) ───────────────────────────────────────
+# Applied in :backend. :app is compiled by AGP's built-in Kotlin, which uses the Kotlin Gradle
+# plugin version this alias puts on the build classpath (see the root build file).
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+
+# ── App ──────────────────────────────────────────────────────────
+android-application = { id = "com.android.application", version.ref = "agp" }
+firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "crashlyticsPlugin" }
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+
+# ── Backend ──────────────────────────────────────────────────────
+appengine = { id = "com.google.cloud.tools.appengine-appenginewebxml", version.ref = "appenginePlugin" }

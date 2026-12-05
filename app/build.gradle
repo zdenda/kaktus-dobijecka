@@ -2,12 +2,13 @@
 
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
-// Android app
-apply plugin: 'com.android.application'
-
-apply plugin: 'com.google.gms.google-services'
-// Firebase Crashlytics
-apply plugin: 'com.google.firebase.crashlytics'
+plugins {
+    // Android app
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.google.services)
+    // Firebase Crashlytics
+    alias(libs.plugins.firebase.crashlytics)
+}
 
 
 android {
@@ -19,7 +20,7 @@ android {
         minSdkVersion 21
         targetSdkVersion 37 // Android 17
         versionCode 55
-        versionName '1.1.0-α01'
+        versionName '1.1.0-α02'
         resourceConfigurations += ['en', 'cs']
         vectorDrawables.useSupportLibrary = true
         testApplicationId "eu.zkkn.android.kaktus.test"
@@ -65,44 +66,34 @@ kotlin {
 
 dependencies {
 
-    def work_version = "2.10.5" // v2.11.0 needs minSdkVersion 23
-
     // Kotlin
-    implementation "org.jetbrains.kotlin:kotlin-reflect:$kotlin_version"
-    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0"
+    implementation libs.kotlin.reflect
+    implementation libs.kotlinx.coroutines.play.services
 
     implementation fileTree(include: ['*.jar'], dir: 'libs')
 
-    //noinspection GradleDependency v1.18.0 needs minSdkVersion 23
-    implementation 'androidx.core:core-ktx:1.17.0'
-    //noinspection GradleDependency v1.8.0 needs minSdkVersion 23
-    implementation 'androidx.appcompat:appcompat:1.7.1'
-    implementation 'androidx.cardview:cardview:1.0.0'
-    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
-    //noinspection GradleDependency v2.10.0 needs minSdkVersion 23
-    implementation "androidx.lifecycle:lifecycle-common:2.9.4"
-    implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
-    //noinspection GradleDependency v2.11.0 needs minSdkVersion 23
-    implementation "androidx.work:work-runtime:$work_version"
-    //noinspection GradleDependency v2.11.0 needs minSdkVersion 23
-    implementation "androidx.work:work-runtime-ktx:$work_version"
-    //noinspection GradleDependency v2.11.0 needs minSdkVersion 23
-    implementation "androidx.work:work-gcm:$work_version"
-    //noinspection GradleDependency v18.8.0 needs minSdkVersion 23
-    implementation 'com.google.android.gms:play-services-base:18.7.2'
-    implementation 'com.google.guava:guava:33.7.1-android'
+    implementation libs.core.ktx
+    implementation libs.appcompat
+    implementation libs.cardview
+    implementation libs.legacy.support.v4
+    implementation libs.lifecycle.common
+    implementation libs.constraintlayout
+    implementation libs.work.runtime
+    implementation libs.work.runtime.ktx
+    implementation libs.work.gcm
+    implementation libs.play.services.base
+    implementation libs.guava
 
     // Import the BoM for the Firebase platform
-    //noinspection GradleDependency v34.0.0 needs minSdkVersion 23
-    implementation platform('com.google.firebase:firebase-bom:33.16.0')
-    implementation 'com.google.firebase:firebase-analytics'
-    implementation 'com.google.firebase:firebase-config'
-    implementation 'com.google.firebase:firebase-crashlytics'
-    implementation 'com.google.firebase:firebase-messaging'
+    implementation platform(libs.firebase.bom)
+    implementation libs.firebase.analytics
+    implementation libs.firebase.config
+    implementation libs.firebase.crashlytics
+    implementation libs.firebase.messaging
 
-    testImplementation 'junit:junit:4.13.2'
-    androidTestImplementation "androidx.test:runner:1.7.0"
-    androidTestImplementation 'androidx.test:rules:1.7.0'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
+    testImplementation libs.junit4
+    androidTestImplementation libs.test.runner
+    androidTestImplementation libs.test.rules
+    androidTestImplementation libs.espresso.core
 
 }
