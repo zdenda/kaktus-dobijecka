@@ -4,7 +4,16 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import androidx.work.*
+import androidx.work.BackoffPolicy
+import androidx.work.Constraints
+import androidx.work.CoroutineWorker
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequest
+import androidx.work.PeriodicWorkRequest
+import androidx.work.WorkManager
+import androidx.work.WorkRequest
+import androidx.work.WorkerParameters
 import com.google.firebase.Firebase
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.google.firebase.messaging.FirebaseMessaging
@@ -33,7 +42,7 @@ class FcmSubscriptionWorker(
 
         @JvmStatic
         fun runSubscribeToTopics(context: Context) {
-            val sendTokenTask = OneTimeWorkRequest.Builder(FcmSubscriptionWorker::class.java)
+            val subscribeRequest = OneTimeWorkRequest.Builder(FcmSubscriptionWorker::class.java)
                     .setConstraints(
                             Constraints.Builder()
                                     .setRequiredNetworkType(NetworkType.CONNECTED)
@@ -41,7 +50,7 @@ class FcmSubscriptionWorker(
                     )
                     .build()
             Log.d(Config.TAG, "FcmSubscriptionWorker.runSubscribeToTopics()")
-            WorkManager.getInstance(context).enqueue(sendTokenTask)
+            WorkManager.getInstance(context).enqueue(subscribeRequest)
         }
 
         @JvmStatic
@@ -74,12 +83,14 @@ class FcmSubscriptionWorker(
     }
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+        Log.d(Config.TAG, "FcmSubscriptionWorker.doWork()")
         var result = Result.success()
 
         try {
-            // Get updated InstanceID token.
-            val token: String = Firebase.messaging.token.await()
-            Log.i(Config.TAG, "FCM Registration Token: $token")
+
+            // Fails here when the device cannot register with FCM. Without this call,
+            // subscribeToTopic would keep retrying on its own and never report the failure.
+            Firebase.messaging.token.await()
 
             val firebaseMessaging = FirebaseMessaging.getInstance()
 
@@ -91,7 +102,6 @@ class FcmSubscriptionWorker(
                 firebaseMessaging.subscribeToTopic("${FcmHelper.FCM_TOPIC_NOTIFICATIONS}-debug").await()
             }
 
-            Preferences.setFcmToken(applicationContext, token)
             Preferences.setSubscribedToNotifications(applicationContext, true)
             Preferences.setLastSubscriptionRefresh(applicationContext)
 
@@ -102,8 +112,7 @@ class FcmSubscriptionWorker(
             Log.d(Config.TAG, "Failed attempt to subscribe for Topic notifications", e)
             FirebaseCrashlytics.getInstance().recordException(e)
 
-            // If an exception happens while fetching the new token or updating our registration data
-            // on a third-party server, this ensures that we'll attempt the update at a later time.
+            // FCM could not be reached or the subscription failed: ask WorkManager to try again later
             result = Result.retry()
 
         }

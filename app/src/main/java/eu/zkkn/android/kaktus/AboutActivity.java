@@ -11,9 +11,8 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-//TODO add licences (needs play services v11.2.0)
+//TODO add a screen with the licences of the open-source libraries
 // https://developers.google.com/android/guides/opensource
-// res/raw/third_party_licenses
 
 public class AboutActivity extends AppCompatActivity {
 

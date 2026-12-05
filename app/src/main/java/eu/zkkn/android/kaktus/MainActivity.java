@@ -147,7 +147,7 @@ public class MainActivity extends AppCompatActivity {
                 mSemaphoreStatus.setOk(R.string.status_fcm_registered);
             }
 
-            // Display FCM Token after one short and one long click on status message
+            // Show the debug info dialog after one short and one long click on the status message
             final View statusLayout = findViewById(R.id.fl_status);
             statusLayout.setOnClickListener(v -> statusLayout.setOnLongClickListener(v1 -> {
                 showDebugInfo();

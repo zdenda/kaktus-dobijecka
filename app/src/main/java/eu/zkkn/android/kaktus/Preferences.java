@@ -5,10 +5,6 @@ import android.content.SharedPreferences;
 import android.preference.PreferenceManager;
 import android.text.TextUtils;
 
-import androidx.annotation.IntDef;
-
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
 import java.util.Date;
 
 import eu.zkkn.android.kaktus.LastNotification.Notification;
@@ -20,23 +16,6 @@ import eu.zkkn.android.kaktus.fcm.FcmSubscriptionWorker;
  * App settings
  */
 public class Preferences {
-
-    @Retention(RetentionPolicy.SOURCE)
-    @IntDef({SYNC_NOT_SET, SYNC_DISABLED, SYNC_ENABLED})
-    public @interface SyncStatus {}
-    public static final int SYNC_NOT_SET = 0;
-    public static final int SYNC_DISABLED = 1;
-    public static final int SYNC_ENABLED = 2;
-
-    /**
-     * FCM token
-     */
-    private static final String PREF_KEY_FCM_TOKEN = "fcmToken";
-
-    /**
-     * Boolean preference that indicates whether FCM token has been sent to the backend server
-     */
-    private static final String PREF_KEY_FCM_SENT_TOKEN_TO_SERVER = "fcmSentTokenToServer";
 
     /**
      * Boolean preference that indicates whether the device is subscribed to topic "notifications"
@@ -69,36 +48,22 @@ public class Preferences {
      */
     private static final String PREF_KEY_LAST_NOTIFICATION_FROM = "lastNotificationFrom";
 
-    /**
-     * Preference that indicates whether synchronization is enabled
-     */
-    private static final String PREF_KEY_SYNCHRONIZATION_STATUS = "synchronizationEnabled";
-
-    // Keep old keys for last FB post
-    private static final String PREF_KEY_LAST_FB_POST_DATE = "lastKaktusFbPostDate";
-    private static final String PREF_KEY_LAST_FB_POST_TEXT = "lastKaktusFbPostText";
-    private static final String PREF_KEY_LAST_FB_POST_IMAGE_URL = "lastKaktusFbPostImageUrl";
-
-    /**
-     * First call to determine firs run
-     */
-    private static final String PREF_KEY_FIRST = "firstCall-1";
-
-    /**
-     * Don't show the donation message anymore
-     * It is not used currently
-     */
-    private static final String PREF_KEY_HIDE_DONATION = "hideDonation";
-
-    /**
-     * Don't show the last post on Facebook page
-     */
-    private static final String PREF_KEY_HIDE_FACEBOOK_INFO = "hideLastKaktusFbPostInfo";
-
     private static final String PREF_KEY_PERIODIC_SUBSCRIPTION_REFRESH =
             "periodicSubscriptionRefresh-v" + FcmSubscriptionWorker.PERIODIC_WORK_VERSION;
     private static final String PREF_KEY_LAST_SUBSCRIPTION_REFRESH =
             "lastSubscriptionRefreshTime-v" + FcmSubscriptionWorker.PERIODIC_WORK_VERSION;
+
+    // Keys of removed features. Their values may still be in the file on existing installations,
+    // so these names must not be used for a new preference.
+    private static final String PREF_KEY_FCM_TOKEN = "fcmToken";
+    private static final String PREF_KEY_FCM_SENT_TOKEN_TO_SERVER = "fcmSentTokenToServer";
+    private static final String PREF_KEY_SYNCHRONIZATION_STATUS = "synchronizationEnabled";
+    private static final String PREF_KEY_LAST_FB_POST_DATE = "lastKaktusFbPostDate";
+    private static final String PREF_KEY_LAST_FB_POST_TEXT = "lastKaktusFbPostText";
+    private static final String PREF_KEY_LAST_FB_POST_IMAGE_URL = "lastKaktusFbPostImageUrl";
+    private static final String PREF_KEY_FIRST = "firstCall-1";
+    private static final String PREF_KEY_HIDE_DONATION = "hideDonation";
+    private static final String PREF_KEY_HIDE_FACEBOOK_INFO = "hideLastKaktusFbPostInfo";
 
 
     private static volatile SharedPreferences sPreferences;
@@ -123,19 +88,6 @@ public class Preferences {
             init(context);
         }
         return sPreferences;
-    }
-
-    /**
-     * @deprecated FCM tokens are no longer used
-     */
-    public static void setFcmToken(Context context, String token) {
-        getPref(context).edit().putString(PREF_KEY_FCM_TOKEN, token).apply();
-    }
-
-
-    @Deprecated
-    public static String getFcmToken(Context context) {
-        return getPref(context).getString(PREF_KEY_FCM_TOKEN, "");
     }
 
     public static void setSubscribedToNotifications(Context context, boolean isSubscribed) {
@@ -168,37 +120,6 @@ public class Preferences {
         if (sentTimeMs == 0 || TextUtils.isEmpty(text)) return null;
 
         return new Notification(new Date(sentTimeMs), new Date(receivedTimeMs), text, uri, from);
-    }
-
-    public static void setSyncStatus(Context context, @SyncStatus int status) {
-        getPref(context).edit().putInt(PREF_KEY_SYNCHRONIZATION_STATUS, status).apply();
-    }
-
-    @SyncStatus
-    public static int getSyncStatus(Context context) {
-        // annotation check would return error if we didn't check returned value
-        @SyncStatus int status = getPref(context).getInt(PREF_KEY_SYNCHRONIZATION_STATUS, SYNC_NOT_SET);
-        return (status == SYNC_DISABLED || status == SYNC_ENABLED) ? status : SYNC_NOT_SET;
-    }
-
-    /**
-     * Check if this is the first time this function is called
-     * @param context Context
-     * @return true if this is the first time when this function was called, false otherwise
-     */
-    public static boolean isFirst(Context context) {
-        SharedPreferences preferences = getPref(context);
-        boolean first = preferences.getBoolean(PREF_KEY_FIRST, true);
-        preferences.edit().putBoolean(PREF_KEY_FIRST, false).apply();
-        return first;
-    }
-
-    public static boolean isDonationHidden(Context context) {
-        return getPref(context).getBoolean(PREF_KEY_HIDE_DONATION, false);
-    }
-
-    public static void setDonationHidden(Context context, boolean hide) {
-        getPref(context).edit().putBoolean(PREF_KEY_HIDE_DONATION, hide).apply();
     }
 
     public static void setPeriodicSubscriptionRefresh(Context context) {
