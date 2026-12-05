@@ -25,6 +25,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.IntentCompat;
 import androidx.core.content.PackageManagerCompat;
@@ -171,28 +172,16 @@ public class MainActivity extends AppCompatActivity {
                 .setMinimumFetchIntervalInSeconds(3600)
                 .build();
         final FirebaseRemoteConfig remoteConfig = FirebaseRemoteConfig.getInstance();
-        remoteConfig.setConfigSettingsAsync(configSettings);
 
-        remoteConfig.activate().addOnCompleteListener(task -> {
-            if (task.isSuccessful()) {
-                String errorMsg = remoteConfig.getString("error");
-                String infoMsg = remoteConfig.getString("info");
-                // Show error
-                if (!TextUtils.isEmpty(errorMsg)) {
-                    ((TextView) findViewById(R.id.tv_infoText)).setText(errorMsg);
-                    View info = findViewById(R.id.cv_info);
-                    info.setBackgroundColor(
-                            getResources().getColor(R.color.cardErrorBackground));
-                    info.setVisibility(View.VISIBLE);
-                    // Show info if there's no error which has bigger priority
-                } else if (!TextUtils.isEmpty(infoMsg)) {
-                    ((TextView) findViewById(R.id.tv_infoText)).setText(infoMsg);
-                    findViewById(R.id.cv_info).setVisibility(View.VISIBLE);
-                }
-            }
+        // Show what an earlier launch downloaded. This reads local storage only.
+        remoteConfig.activate().addOnCompleteListener(activateTask -> {
+            refreshInfoView(remoteConfig);
+
+            // Download fresh (at most once per MinimumFetchInterval), activate, and show again.
+            remoteConfig.setConfigSettingsAsync(configSettings)
+                    .continueWithTask(task -> remoteConfig.fetchAndActivate())
+                    .addOnCompleteListener(task -> refreshInfoView(remoteConfig));
         });
-
-        remoteConfig.fetch();
 
         // App Notifications Disabled
         findViewById(R.id.bt_app_settings).setOnClickListener(
@@ -272,6 +261,29 @@ public class MainActivity extends AppCompatActivity {
             mLastNotification.setOnClickListener(v ->
                     Helper.viewUri(MainActivity.this, Config.KAKTUS_DOBIJCECKA_URL)
             );
+        }
+    }
+
+    /**
+     * Shows the message for all users from Remote Config ("error" has priority over "info"),
+     * or hides the card when there is none.
+     */
+    private void refreshInfoView(FirebaseRemoteConfig remoteConfig) {
+        String errorMsg = remoteConfig.getString("error");
+        String infoMsg = remoteConfig.getString("info");
+        CardView card = findViewById(R.id.cv_info);
+        TextView text = findViewById(R.id.tv_infoText);
+
+        if (!TextUtils.isEmpty(errorMsg)) {
+            text.setText(errorMsg);
+            card.setCardBackgroundColor(ContextCompat.getColor(this, R.color.cardErrorBackground));
+            card.setVisibility(View.VISIBLE);
+        } else if (!TextUtils.isEmpty(infoMsg)) {
+            text.setText(infoMsg);
+            card.setCardBackgroundColor(ContextCompat.getColor(this, R.color.cardInfoBackground));
+            card.setVisibility(View.VISIBLE);
+        } else {
+            card.setVisibility(View.GONE);
         }
     }
 
