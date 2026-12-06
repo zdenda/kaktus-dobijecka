@@ -16,8 +16,8 @@ android {
         applicationId = "eu.zkkn.android.kaktus"
         minSdk = 21
         targetSdk = 37 // Android 17
-        versionCode = 55
-        versionName = "1.1.0-α03"
+        versionCode = 56
+        versionName = "1.1.0"
         // Limit the packaged locales to en and cs.
         // resourceConfigurations is deprecated, but its only replacement
         // (androidResources.localeFilters) is still @Incubating in AGP 9.5.3.
