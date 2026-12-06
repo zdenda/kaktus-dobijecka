@@ -6,13 +6,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
-import android.text.Html;
 import android.text.Spanned;
 import android.text.format.DateFormat;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.text.HtmlCompat;
 
 import java.util.Date;
 import java.util.Locale;
@@ -50,13 +50,7 @@ public class Helper {
 
     public static Spanned formatHtml(String formatWithHtml, Object... args) {
         String htmlText = String.format(formatWithHtml, args);
-        Spanned spanned;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            spanned = Html.fromHtml(htmlText, Html.FROM_HTML_MODE_LEGACY);
-        } else {
-            spanned = Html.fromHtml(htmlText);
-        }
-        return spanned;
+        return HtmlCompat.fromHtml(htmlText, HtmlCompat.FROM_HTML_MODE_LEGACY);
     }
 
     public static void copyToClipboard(Context context, String text) {

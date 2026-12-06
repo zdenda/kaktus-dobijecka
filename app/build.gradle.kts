@@ -82,7 +82,6 @@ dependencies {
 
     testImplementation(libs.junit4)
     androidTestImplementation(libs.test.runner)
-    androidTestImplementation(libs.test.rules)
-    androidTestImplementation(libs.espresso.core)
+    androidTestImplementation(libs.test.ext.junit)
 
 }
