@@ -1,4 +1,6 @@
 /build
+# Output of Android Studio's "Generate Signed App Bundle or APK"
+/release
 *.apk
 
 # Those files contain private IDs and keys

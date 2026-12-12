@@ -17,7 +17,7 @@ android {
         minSdk = 21
         targetSdk = 37 // Android 17
         versionCode = 56
-        versionName = "1.1.0"
+        versionName = "1.1.1-α00"
         // Limit the packaged locales to en and cs.
         // resourceConfigurations is deprecated, but its only replacement
         // (androidResources.localeFilters) is still @Incubating in AGP 9.5.3.

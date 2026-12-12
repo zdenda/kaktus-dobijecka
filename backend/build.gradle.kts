@@ -76,7 +76,7 @@ appengine {
     }
     deploy {
         projectId = googleCloudProjectId
-        version = "54"
+        version = "55"
         // keep the old version running, do the switch manually in administration
         stopPreviousVersion = false
         promote = false
